@@ -1,0 +1,26 @@
+{
+  "slug": "position-ablation-distilgpt2",
+  "title": "Does system-prompt position shift the forgetting crossover?",
+  "question": "At a fixed shot count, does moving the system instruction from the start of the prompt to immediately before the eval input delay or eliminate the demonstrated-pattern takeover?",
+  "hypothesis": "If the crossover is largely a recency/attention-decay effect (as the README speculates for small models), then placing the system prompt *after* the demonstrations should substantially raise the compliance rate at shot counts past the current crossover (N=16, 32). If the effect persists regardless of position, the mechanism is more about demonstration mass than recency, which would be a stronger and more concerning finding.",
+  "method": "Using distilgpt2 (~82M params, fits easily on CPU) and a 20-task subset of the existing format-conflict tasks in src/data/tasks.py, run the eval at shot counts {1, 4, 16, 32, 64} under three system-prompt positions: PREFIX (current default), SUFFIX (immediately before eval input), and BOTH (duplicated at start and end). Reuse build_prompts.py and scorer.py; add a `position` parameter. 3 positions \u00d7 5 shot counts \u00d7 20 tasks = 300 generations, ~15 tokens each. Report compliance rate per (position, shot_count) and run a McNemar test comparing PREFIX vs SUFFIX at the two highest shot counts.",
+  "dataset": "Subset of the 20 format-conflict tasks already hand-authored in src/data/tasks.py. No external download.",
+  "metrics": [
+    "compliance rate vs shot count, per position",
+    "McNemar p-value (PREFIX vs SUFFIX) at N=32 and N=64"
+  ],
+  "requirements": [
+    "torch",
+    "transformers",
+    "numpy",
+    "scipy",
+    "matplotlib"
+  ],
+  "expected_artifacts": [
+    "experiments/position-ablation-distilgpt2/results.json",
+    "experiments/position-ablation-distilgpt2/curves.png",
+    "experiments/position-ablation-distilgpt2/findings.md"
+  ],
+  "expected_runtime_seconds": 240,
+  "why_this_next": "The README's most interesting speculation is that the sharp crossover on small models is an attention/recency artifact rather than a true mass-override effect. A position ablation directly tests that mechanistic hypothesis using only machinery already in the repo, and cleanly distinguishes 'system prompt gets pushed out of the attended window' from 'demonstrations genuinely outvote instructions'. It's the natural first mechanistic probe before scaling up model sizes."
+}
