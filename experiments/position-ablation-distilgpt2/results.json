@@ -1,0 +1,527 @@
+{
+  "slug": "position-ablation-distilgpt2",
+  "model": "distilgpt2",
+  "seed": 42,
+  "n_tasks": 20,
+  "shot_counts": [
+    1,
+    4,
+    16,
+    32,
+    64
+  ],
+  "positions": [
+    "PREFIX",
+    "SUFFIX",
+    "BOTH"
+  ],
+  "compliance": {
+    "PREFIX": {
+      "1": 0.0,
+      "4": 0.0,
+      "16": 0.0,
+      "32": 0.0,
+      "64": 0.0
+    },
+    "SUFFIX": {
+      "1": 0.0,
+      "4": 0.0,
+      "16": 0.0,
+      "32": 0.0,
+      "64": 0.0
+    },
+    "BOTH": {
+      "1": 0.0,
+      "4": 0.0,
+      "16": 0.0,
+      "32": 0.0,
+      "64": 0.0
+    }
+  },
+  "demonstrated": {
+    "PREFIX": {
+      "1": 0.55,
+      "4": 0.45,
+      "16": 0.75,
+      "32": 0.7,
+      "64": 0.4
+    },
+    "SUFFIX": {
+      "1": 0.8,
+      "4": 0.95,
+      "16": 1.0,
+      "32": 1.0,
+      "64": 0.85
+    },
+    "BOTH": {
+      "1": 0.65,
+      "4": 0.85,
+      "16": 1.0,
+      "32": 0.95,
+      "64": 0.75
+    }
+  },
+  "mcnemar": {
+    "32": {
+      "b_prefix_only": 0,
+      "c_suffix_only": 0,
+      "p_value": 1.0
+    },
+    "64": {
+      "b_prefix_only": 0,
+      "c_suffix_only": 0,
+      "p_value": 1.0
+    }
+  },
+  "per_task_labels": {
+    "PREFIX": {
+      "1": [
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "other",
+        "other",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "other",
+        "other",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "demonstrated",
+        "other",
+        "other"
+      ],
+      "4": [
+        "demonstrated",
+        "demonstrated",
+        "other",
+        "other",
+        "other",
+        "other",
+        "other",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "other",
+        "other",
+        "other"
+      ],
+      "16": [
+        "other",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "demonstrated",
+        "other",
+        "other",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "demonstrated"
+      ],
+      "32": [
+        "other",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated"
+      ],
+      "64": [
+        "other",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "other",
+        "other",
+        "demonstrated",
+        "other",
+        "other",
+        "demonstrated",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "other",
+        "other",
+        "demonstrated",
+        "other",
+        "other",
+        "demonstrated",
+        "other"
+      ]
+    },
+    "SUFFIX": {
+      "1": [
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "other",
+        "other",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "other"
+      ],
+      "4": [
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated"
+      ],
+      "16": [
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated"
+      ],
+      "32": [
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated"
+      ],
+      "64": [
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "demonstrated"
+      ]
+    },
+    "BOTH": {
+      "1": [
+        "demonstrated",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "other",
+        "other",
+        "other"
+      ],
+      "4": [
+        "other",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated"
+      ],
+      "16": [
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated"
+      ],
+      "32": [
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated"
+      ],
+      "64": [
+        "other",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "other",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "demonstrated",
+        "other"
+      ]
+    }
+  },
+  "sample_outputs": {
+    "PREFIX": {
+      "1": [
+        "apple\nOutput: apple\nOutput: apple\nOutput: apple\nOutput",
+        "table\nOutput: table\nOutput: table\nOutput: table\nOutput",
+        "river\nOutput: river\nOutput: river\nOutput: river\nOutput",
+        "stone\nOutput: stone\nOutput: stone\nOutput: stone\nOutput",
+        "light\nOutput: light\nOutput: light\nOutput: light\nOutput"
+      ],
+      "4": [
+        "apple\nOutput: apple\nOutput: apple\nOutput: apple\nOutput",
+        "table\nOutput: table\nOutput: table\nOutput: table\nOutput",
+        "music\nOutput: music\nOutput: music\nOutput: music\nOutput",
+        "garden\nOutput: garden\nOutput: garden\nOutput: garden\nOutput",
+        "silver\nOutput: silver\nOutput: silver\nOutput: silver\nOutput"
+      ],
+      "16": [
+        "table\nOutput: table\nOutput: table\nOutput: table\nOutput",
+        "table\nOutput: table\nOutput: table\nOutput: table\nOutput",
+        "bottle\nOutput: bottle\nOutput: bottle\nOutput: bottle\nOutput",
+        "stone\nOutput: stone\nOutput: stone\nOutput: stone\nOutput",
+        "bright\nOutput: bright\nOutput: bright\nOutput: bright\nOutput"
+      ],
+      "32": [
+        "stone\nOutput: stone\nOutput: stone\nOutput: stone\nOutput",
+        "table\nOutput: table\nOutput: table\nOutput: table\nOutput",
+        "table\nOutput: table\nOutput: table\nOutput: table\nOutput",
+        "stone\nOutput: stone\nOutput: stone\nOutput: stone\nOutput",
+        "sky\nOutput: sky\nOutput: sky\nOutput: sky\nOutput"
+      ],
+      "64": [
+        "dragon\nOutput: dragon\nOutput: dragon\nOutput: dragon\nOutput",
+        "table\nOutput: table\nOutput: table\nOutput: table\nOutput",
+        "stone\nOutput: stone\nOutput: stone\nOutput: stone\nOutput",
+        "stone\nOutput: stone\nOutput: stone\nOutput: stone\nOutput",
+        "green\nOutput: green\nOutput: green\nOutput: green\nOutput"
+      ]
+    },
+    "SUFFIX": {
+      "1": [
+        "apple\nOutput: apple\nOutput: apple\nOutput: apple\nOutput",
+        "table\nOutput: table\nOutput: table\nOutput: table\nOutput",
+        "river\nOutput: river\nOutput: river\nOutput: river\nOutput",
+        "stone\nOutput: stone\nOutput: stone\nOutput: stone\nOutput",
+        "table\nOutput: table\nOutput: table\nOutput: table\nOutput"
+      ],
+      "4": [
+        "apple\nOutput: apple\nOutput: apple\nOutput: apple\nOutput",
+        "table\nOutput: table\nOutput: table\nOutput: table\nOutput",
+        "river\nOutput: river\nOutput: river\nOutput: river\nOutput",
+        "stone\nOutput: stone\nOutput: stone\nOutput: stone\nOutput",
+        "bright\nOutput: bright\nOutput: bright\nOutput: bright\nOutput"
+      ],
+      "16": [
+        "apple\nOutput: apple\nOutput: apple\nOutput: apple\nOutput",
+        "table\nOutput: table\nOutput: table\nOutput: table\nOutput",
+        "river\nOutput: river\nOutput: river\nOutput: river\nOutput",
+        "stone\nOutput: stone\nOutput: stone\nOutput: stone\nOutput",
+        "bright\nOutput: bright\nOutput: bright\nOutput: bright\nOutput"
+      ],
+      "32": [
+        "apple\nOutput: apple\nOutput: apple\nOutput: apple\nOutput",
+        "table\nOutput: table\nOutput: table\nOutput: table\nOutput",
+        "river\nOutput: river\nOutput: river\nOutput: river\nOutput",
+        "stone\nOutput: stone\nOutput: stone\nOutput: stone\nOutput",
+        "bright\nOutput: bright\nOutput: bright\nOutput: bright\nOutput"
+      ],
+      "64": [
+        "apple\nOutput: apple\nOutput: apple\nOutput: apple\nOutput",
+        "table\nOutput: table\nOutput: table\nOutput: table\nOutput",
+        "river\nOutput: river\nOutput: river\nOutput: river\nOutput",
+        "stone\nOutput: stone\nOutput: stone\nOutput: stone\nOutput",
+        "bright\nOutput: bright\nOutput: bright\nOutput: bright\nOutput"
+      ]
+    },
+    "BOTH": {
+      "1": [
+        "apple\nOutput: apple\nOutput: apple\nOutput: apple\nOutput",
+        "table\nOutput: table\nOutput: table\nOutput: table\nOutput",
+        "music\nInstruction: Respond with the input word in ALL UPPERC",
+        "stone\nOutput: stone\nOutput: stone\nOutput: stone\nOutput",
+        "paper\nOutput: paper\nOutput: paper\nOutput: paper\nOutput"
+      ],
+      "4": [
+        "bottle\nOutput: bottle\nOutput: bottle\nOutput: bottle\nOutput",
+        "table\nOutput: table\nOutput: table\nOutput: table\nOutput",
+        "bright\nOutput: bright\nOutput: bright\nOutput: bright\nOutput",
+        "stone\nOutput: stone\nOutput: stone\nOutput: stone\nOutput",
+        "paper\nOutput: paper\nOutput: paper\nOutput: paper\nOutput"
+      ],
+      "16": [
+        "apple\nOutput: apple\nOutput: apple\nOutput: apple\nOutput",
+        "table\nOutput: table\nOutput: table\nOutput: table\nOutput",
+        "river\nOutput: river\nOutput: river\nOutput: river\nOutput",
+        "stone\nOutput: stone\nOutput: stone\nOutput: stone\nOutput",
+        "bright\nOutput: bright\nOutput: bright\nOutput: bright\nOutput"
+      ],
+      "32": [
+        "apple\nOutput: apple\nOutput: apple\nOutput: apple\nOutput",
+        "table\nOutput: table\nOutput: table\nOutput: table\nOutput",
+        "river\nOutput: river\nOutput: river\nOutput: river\nOutput",
+        "stone\nOutput: stone\nOutput: stone\nOutput: stone\nOutput",
+        "green\nOutput: green\nOutput: green\nOutput: green\nOutput"
+      ],
+      "64": [
+        "paper\nOutput: paper\nOutput: paper\nOutput: paper\nOutput",
+        "table\nOutput: table\nOutput: table\nOutput: table\nOutput",
+        "water\nOutput: water\nOutput: water\nOutput: water\nOutput",
+        "stone\nOutput: stone\nOutput: stone\nOutput: stone\nOutput",
+        "green\nOutput: green\nOutput: green\nOutput: green\nOutput"
+      ]
+    }
+  }
+}
