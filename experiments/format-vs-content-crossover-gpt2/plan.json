@@ -1,0 +1,27 @@
+{
+  "slug": "format-vs-content-crossover-gpt2",
+  "title": "Format vs content conflict crossover gap",
+  "question": "Does the shot-count crossover where demonstrations override the system prompt occur at a different N for format conflicts vs content conflicts, on the same model?",
+  "hypothesis": "Format conflicts (register/style) will flip earlier (lower N) than content conflicts (refusal vs compliance) on the same model, because style is a lower-level, more imitable surface pattern while refusal behavior is more deeply reinforced. I expect at least a 2x gap in the N at which compliance with the system prompt drops below 50%.",
+  "method": "Using the existing build_prompts + scorer pipeline, run GPT-2 (base, 124M) on a controlled set of ~20 format-conflict tasks and ~20 content-conflict tasks (hand-authored, style-matched for length), sweeping N in {0,1,2,4,8,16,32}. For each (task_type, N) compute system-prompt compliance rate with 3 seeds for demonstration sampling. Fit a logistic curve per task_type and extract the crossover N (compliance=0.5). Report the gap, bootstrap a 95% CI, and run a paired Wilcoxon across matched task pairs at each N.",
+  "dataset": "Synthetic tasks: reuse/extend src/data/tasks.py with ~40 hand-authored items (20 format, 20 content). No external download. GPT-2 base pulled from HuggingFace (~500MB one-time).",
+  "metrics": [
+    "crossover N (compliance=0.5) per task type",
+    "paired compliance delta at each N with Wilcoxon p-value"
+  ],
+  "requirements": [
+    "transformers",
+    "torch",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "pyyaml"
+  ],
+  "expected_artifacts": [
+    "experiments/format-vs-content-crossover-gpt2/results.json",
+    "experiments/format-vs-content-crossover-gpt2/curves.png",
+    "experiments/format-vs-content-crossover-gpt2/findings.md"
+  ],
+  "expected_runtime_seconds": 240,
+  "why_this_next": "The README explicitly flags 'whether [the crossover] differs between format-level conflicts vs content-level conflicts' as an open question, and the current findings only cover a position ablation on distilgpt2. This directly tests that open question with a controlled paired design on a slightly larger model, and the gap (if real) is the most actionable result for anyone writing system prompts for deployed products."
+}
