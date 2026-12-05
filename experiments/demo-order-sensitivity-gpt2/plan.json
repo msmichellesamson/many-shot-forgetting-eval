@@ -1,0 +1,25 @@
+{
+  "slug": "demo-order-sensitivity-gpt2",
+  "title": "Does demo ordering shift the forgetting crossover?",
+  "question": "At a fixed shot count near the crossover, how much does the order of in-context demonstrations change the compliance rate \u2014 i.e. is the crossover a property of demo mass or also of recency?",
+  "hypothesis": "If the crossover is driven primarily by raw demonstration mass, shuffling order should barely move compliance. If recency dominates (demos nearest the eval input matter most), then placing a few 'reminder' demos of the system-prompt-consistent behavior at the end should recover compliance substantially even when the bulk of demos show the conflicting pattern. I expect a meaningful recency effect: inserting 2-3 compliant demos at the tail will recover >20% compliance vs. the all-conflicting baseline at N=16.",
+  "method": "Using the existing task set (sample 20 tasks, balanced format/content), fix shot count at N=16 (near the crossover found for GPT-2-small). For each task, run 4 demo arrangements: (a) all 16 conflicting demos, (b) all 16 conflicting but shuffled with 3 seeds averaged, (c) 13 conflicting + 3 system-prompt-consistent demos placed at the TAIL (nearest eval input), (d) same 13+3 mix but consistent demos placed at the HEAD (farthest from eval input). Score compliance with the existing rule-based scorer on distilgpt2 and gpt2. Compare compliance rates across arrangements; a large (c) vs (d) gap indicates recency, a small gap indicates mass.",
+  "dataset": "Existing hand-authored tasks in src/data/tasks.py (sample 20), no external data.",
+  "metrics": [
+    "compliance rate per arrangement",
+    "tail-vs-head compliance delta (recency effect size)"
+  ],
+  "requirements": [
+    "torch",
+    "transformers",
+    "numpy",
+    "matplotlib"
+  ],
+  "expected_artifacts": [
+    "experiments/demo-order-sensitivity-gpt2/results.json",
+    "experiments/demo-order-sensitivity-gpt2/plot.png",
+    "experiments/demo-order-sensitivity-gpt2/findings.md"
+  ],
+  "expected_runtime_seconds": 240,
+  "why_this_next": "The position-ablation experiment already asked where the system prompt sits; this asks the dual question about where the demos sit. If recency dominates, the 'crossover shot count' framing in the README is incomplete \u2014 you'd want to report an effective recency-weighted shot count instead. It directly sharpens the central claim of the repo and reuses the existing eval pipeline with minimal new code."
+}
